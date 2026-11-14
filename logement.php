@@ -432,6 +432,10 @@ renderFrontOfficeHeader($siteUrl, $companyName, $extraNav ?: null);
                         <div class="info-value"><?php echo number_format((float)$logement['depot_garantie'], 0, ',', ' '); ?> €</div>
                         <div class="info-label">Dépôt garantie</div>
                     </div>
+                    <div class="info-item">
+                        <div class="info-value"><?php echo number_format($totalMensuel * 3, 0, ',', ' '); ?> €</div>
+                        <div class="info-label">Revenus recommandés/mois</div>
+                    </div>
                     <?php endif; ?>
                     <?php if ($logement['surface']): ?>
                     <div class="info-item">
