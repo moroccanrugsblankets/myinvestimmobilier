@@ -11,8 +11,7 @@ let documentsByType = {
     piece_identite: [],
     bulletins_salaire: [],
     contrat_travail: [],
-    avis_imposition: [],
-    quittances_loyer: []
+    avis_imposition: []
 };
 
 // Navigation entre les sections
@@ -83,7 +82,7 @@ function validateCurrentSection() {
 // Gestion de l'upload de fichiers
 document.addEventListener('DOMContentLoaded', function() {
     // Pour chaque type de document
-    const documentTypes = ['piece_identite', 'bulletins_salaire', 'contrat_travail', 'avis_imposition', 'quittances_loyer'];
+    const documentTypes = ['piece_identite', 'bulletins_salaire', 'contrat_travail', 'avis_imposition'];
     
     documentTypes.forEach(docType => {
         const uploadZone = document.querySelector(`.document-upload-zone[data-doc-type="${docType}"]`);
@@ -425,8 +424,7 @@ function generateRecapitulatif() {
         piece_identite: 'Pièce d\'identité',
         bulletins_salaire: 'Bulletins de salaire',
         contrat_travail: 'Contrat de travail',
-        avis_imposition: 'Avis d\'imposition',
-        quittances_loyer: 'Quittances de loyer'
+        avis_imposition: 'Avis d\'imposition'
     };
     
     let totalDocs = 0;
@@ -447,13 +445,12 @@ document.getElementById('candidatureForm').addEventListener('submit', function(e
     e.preventDefault();
     
     // Vérifier que tous les types de documents ont au moins un fichier
-    const requiredDocTypes = ['piece_identite', 'bulletins_salaire', 'contrat_travail', 'avis_imposition', 'quittances_loyer'];
+    const requiredDocTypes = ['piece_identite', 'bulletins_salaire', 'contrat_travail', 'avis_imposition'];
     const documentLabels = {
         piece_identite: 'Pièce d\'identité',
-        bulletins_salaire: '3 derniers bulletins de salaire',
+        bulletins_salaire: 'Derniers bulletins de salaire',
         contrat_travail: 'Contrat de travail',
-        avis_imposition: 'Dernier avis d\'imposition',
-        quittances_loyer: '3 dernières quittances de loyer'
+        avis_imposition: 'Dernier avis d\'imposition'
     };
     
     let missingDocs = [];
