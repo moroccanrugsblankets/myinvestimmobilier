@@ -138,10 +138,9 @@ try {
     // Vérifier les 5 types de documents obligatoires
     $required_doc_types = [
         'piece_identite' => 'Pièce d\'identité ou passeport',
-        'bulletins_salaire' => '3 derniers bulletins de salaire',
+        'bulletins_salaire' => 'Derniers bulletins de salaire',
         'contrat_travail' => 'Contrat de travail',
-        'avis_imposition' => 'Dernier avis d\'imposition',
-        'quittances_loyer' => '3 dernières quittances de loyer'
+        'avis_imposition' => 'Dernier avis d\'imposition'
     ];
     
     $missing_docs = [];
