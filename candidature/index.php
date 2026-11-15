@@ -472,7 +472,7 @@ $showRecaptcha = $rcEnabled && $rcSiteKey !== '';
                                 <div class="mb-4">
                                     <label class="form-label required-field">
                                         <i class="bi bi-file-earmark-text me-2"></i>
-                                        3 derniers bulletins de salaire
+                                        Derniers bulletins de salaire
                                     </label>
                                     <div class="document-upload-zone" data-doc-type="bulletins_salaire">
                                         <i class="bi bi-cloud-upload fs-3 text-muted"></i>
@@ -524,25 +524,7 @@ $showRecaptcha = $rcEnabled && $rcSiteKey !== '';
                                     </div>
                                     <div class="file-list mt-2" data-doc-type="avis_imposition"></div>
                                 </div>
-
-                                <!-- Quittances de loyer -->
-                                <div class="mb-4">
-                                    <label class="form-label required-field">
-                                        <i class="bi bi-receipt me-2"></i>
-                                        3 dernières quittances de loyer
-                                    </label>
-                                    <div class="document-upload-zone" data-doc-type="quittances_loyer">
-                                        <i class="bi bi-cloud-upload fs-3 text-muted"></i>
-                                        <p class="mb-2">Glissez-déposez vos fichiers ici ou</p>
-                                        <label class="btn btn-outline-primary btn-sm">
-                                            <i class="bi bi-folder2-open"></i> Parcourir
-                                            <input type="file" class="d-none document-input" name="quittances_loyer[]" 
-                                                   accept=".pdf,.jpg,.jpeg,.png" multiple required 
-                                                   data-doc-type="quittances_loyer">
-                                        </label>
-                                    </div>
-                                    <div class="file-list mt-2" data-doc-type="quittances_loyer"></div>
-                                </div>
+                                
                             </div>
                         </div>
 
