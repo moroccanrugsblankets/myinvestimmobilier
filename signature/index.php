@@ -152,7 +152,7 @@ $csrfToken = generateCsrfToken();
                                 <div class="form-check mb-3">
                                     <input class="form-check-input" type="radio" name="choix" id="accepte" value="accepte" required>
                                     <label class="form-check-label" for="accepte">
-                                        J'accepte la procédure ci-dessus et m'engage à la compléter dans le délai de 24 heures.
+                                        J’accepte de recevoir mon contrat de bail par e-mail et m'engage à effectuer les démarches nécessaires sous 24 heures après réception.
                                     </label>
                                 </div>
                                 
