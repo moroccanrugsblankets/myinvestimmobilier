@@ -181,19 +181,35 @@ if ($statut_filter && isset($statut_ui_to_db_map[$statut_filter])) {
 }
 
 // Build query - explicitly select columns we need
-$sql = "SELECT l.id, l.reference, l.adresse, l.type, l.surface, l.loyer, l.charges, 
+$sql = "SELECT l.id, l.reference, l.adresse, l.type, l.surface, l.loyer, l.charges,
         l.depot_garantie, l.parking, l.statut, l.date_disponibilite, l.created_at, l.updated_at,
-        l.lien_externe, l.type_contrat, COALESCE(l.duree_garantie, 1) as duree_garantie,
-        COALESCE(l.default_cles_appartement, 2) as default_cles_appartement,
-        COALESCE(l.default_cles_boite_lettres, 1) as default_cles_boite_lettres,
+        l.lien_externe, l.type_contrat, COALESCE(l.duree_garantie, 1) AS duree_garantie,
+        COALESCE(l.default_cles_appartement, 2) AS default_cles_appartement,
+        COALESCE(l.default_cles_boite_lettres, 1) AS default_cles_boite_lettres,
         l.default_etat_logement,
-        (SELECT c.id FROM contrats c 
-         WHERE c.logement_id = l.id 
-         AND c.statut IN ('actif', 'signe', 'valide')
-         AND (c.date_prise_effet IS NULL OR c.date_prise_effet <= CURDATE())
-         ORDER BY c.date_creation DESC 
-         LIMIT 1) as dernier_contrat_id
-        FROM logements l WHERE 1=1";
+        (SELECT c.id
+         FROM contrats c
+         WHERE c.logement_id = l.id
+           AND c.statut IN ('actif', 'signe', 'valide')
+           AND (c.date_prise_effet IS NULL OR c.date_prise_effet <= CURDATE())
+         ORDER BY c.date_creation DESC
+         LIMIT 1) AS dernier_contrat_id,
+        (SELECT GROUP_CONCAT(
+                    CONCAT(loc.prenom, ' ', loc.nom)
+                    ORDER BY loc.ordre ASC
+                    SEPARATOR ' et ')
+         FROM locataires loc
+         WHERE loc.contrat_id = (
+             SELECT c.id
+             FROM contrats c
+             WHERE c.logement_id = l.id
+               AND c.statut IN ('actif', 'signe', 'valide')
+               AND (c.date_prise_effet IS NULL OR c.date_prise_effet <= CURDATE())
+             ORDER BY c.date_creation DESC
+             LIMIT 1
+         )) AS locataire_courant
+        FROM logements l
+        WHERE 1=1";
 $params = [];
 
 if ($statut_db) {
@@ -422,6 +438,13 @@ $stats = [
                                 <span class="status-badge status-<?php echo strtolower($logement['statut']); ?>">
                                     <?php echo htmlspecialchars($logement['statut_ui']); ?>
                                 </span>
+                            
+                                <?php if ($logement['statut_ui'] === 'Loué' && !empty($logement['locataire_courant'])): ?>
+                                    <br>
+                                    <small class="text-muted">
+                                        <?php echo htmlspecialchars($logement['locataire_courant']); ?>
+                                    </small>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <div class="btn-group btn-group-sm">
