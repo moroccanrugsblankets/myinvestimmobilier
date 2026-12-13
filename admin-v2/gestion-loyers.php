@@ -403,6 +403,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mois = (int)$_POST['mois'];
             $annee = (int)$_POST['annee'];
             $nouveauStatut = $_POST['statut'];
+            $envoyerEmail = !isset($_POST['envoyer_email']) || $_POST['envoyer_email'] === '1';
             
             // Valider le statut
             if (!in_array($nouveauStatut, ['paye', 'impaye', 'attente'])) {
@@ -468,7 +469,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             
             // Si le paiement est marqué comme payé, envoyer uniquement l'email de confirmation
-            if ($nouveauStatut === 'paye') {
+            if ($nouveauStatut === 'paye' && $envoyerEmail) {
                 // Récupérer les informations du contrat et du logement depuis loyers_tracking
                 $stmtPayment = $pdo->prepare("
                     SELECT lt.contrat_id,
@@ -1414,6 +1415,10 @@ $stripeActif = function_exists('getParameter') ? getParameter('stripe_actif', fa
                                     onclick="confirmerPaiement(<?= $logement['id'] ?>, <?= $m['num'] ?>, <?= $m['annee'] ?>)">
                                 <i class="bi bi-check-circle"></i> Confirmer le paiement
                             </button>
+                            <button class="btn btn-sm btn-outline-success"
+                                    onclick="confirmerPaiementSansEmail(<?= $logement['id'] ?>, <?= $m['num'] ?>, <?= $m['annee'] ?>)">
+                                <i class="bi bi-check-circle"></i> Confirmer sans email
+                            </button>
                             <button class="btn btn-sm btn-primary"
                                     onclick="envoyerRappelLocataire(<?= $logement['id'] ?>, <?= $logement['contrat_id'] ?>, <?= $m['num'] ?>, <?= $m['annee'] ?>)">
                                 <i class="bi bi-envelope"></i> Envoyer un rappel
@@ -1442,7 +1447,14 @@ $stripeActif = function_exists('getParameter') ? getParameter('stripe_actif', fa
             if (!confirm('Confirmer le paiement ?\n\nUn email de confirmation sera envoyé au locataire.\nLa quittance devra être envoyée séparément via le bouton dédié.')) {
                 return;
             }
-            updateStatut(logementId, mois, annee, 'paye');
+            updateStatut(logementId, mois, annee, 'paye', true);
+        }
+
+        function confirmerPaiementSansEmail(logementId, mois, annee) {
+            if (!confirm('Confirmer le paiement sans envoyer d’email au locataire ?\n\nLa quittance devra être envoyée séparément via le bouton dédié.')) {
+                return;
+            }
+            updateStatut(logementId, mois, annee, 'paye', false);
         }
 
         function marquerNonPaye(logementId, mois, annee) {
@@ -1452,7 +1464,7 @@ $stripeActif = function_exists('getParameter') ? getParameter('stripe_actif', fa
             updateStatut(logementId, mois, annee, 'impaye');
         }
 
-        function updateStatut(logementId, mois, annee, statut) {
+        function updateStatut(logementId, mois, annee, statut, envoyerEmail = true) {
             logementId = parseInt(logementId, 10);
             mois = parseInt(mois, 10);
             annee = parseInt(annee, 10);
@@ -1475,7 +1487,8 @@ $stripeActif = function_exists('getParameter') ? getParameter('stripe_actif', fa
                     logement_id: logementId,
                     mois: mois,
                     annee: annee,
-                    statut: statut
+                    statut: statut,
+                    envoyer_email: envoyerEmail ? '1' : '0'
                 })
             })
             .then(response => response.json())
