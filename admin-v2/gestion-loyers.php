@@ -1415,7 +1415,7 @@ $stripeActif = function_exists('getParameter') ? getParameter('stripe_actif', fa
                                     onclick="confirmerPaiement(<?= $logement['id'] ?>, <?= $m['num'] ?>, <?= $m['annee'] ?>)">
                                 <i class="bi bi-check-circle"></i> Confirmer le paiement
                             </button>
-                            <button class="btn btn-sm btn-outline-success"
+                            <button class="btn btn-sm btn-warning"
                                     onclick="confirmerPaiementSansEmail(<?= $logement['id'] ?>, <?= $m['num'] ?>, <?= $m['annee'] ?>)">
                                 <i class="bi bi-check-circle"></i> Confirmer sans email
                             </button>
